@@ -42,7 +42,55 @@ A high-end, immersive web portfolio gallery featuring advanced 3D interactions, 
 - **Fonts:** Google Fonts (Syne, Space Grotesk, Inter)
 - **Animation:** CSS Transitions & Native RequestAnimationFrame (no heavy animation libraries like GSAP or Framer Motion used, ensuring lightweight performance).
 
-## 📂 Project Structure
+## � Getting Started
+
+### Prerequisites
+
+- **Node.js** (v18 or higher)
+- **npm** or **yarn**
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/aliihsaad/3d-portfolio-gallery.git
+   cd 3d-portfolio-gallery
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+### Development
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+The app will be available at `http://localhost:3000`
+
+### Build
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+The optimized files will be in the `dist` folder.
+
+### Preview Production Build
+
+Preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## �📂 Project Structure
 
 - `App.tsx` - Main layout and state manager (Navigation, Theme, Gestures).
 - `components/ProjectCard.tsx` - The core 3D card component with parallax and slideshow logic.
@@ -54,4 +102,43 @@ A high-end, immersive web portfolio gallery featuring advanced 3D interactions, 
 
 ## 🎨 Customization
 
-To add your own projects, simply edit `constants.ts`. The app automatically adapts the theme (Dark/Light) based on the `textColor` property defined for each project.
+### Adding Your Own Projects
+
+Edit `constants.ts` to add your portfolio projects:
+
+```typescript
+export const PROJECTS: Project[] = [
+  {
+    id: 1,
+    title: "Your Project Name",
+    titleLeft: ["Your", "Project"],
+    subtitle: "Project Category",
+    description: ["Line 1", "Line 2", "Line 3"],
+    images: [
+      "https://your-image-url-1.jpg",
+      "https://your-image-url-2.jpg"
+    ],
+    bgColor: "#000000",
+    textColor: "text-white",
+    accentColor: "#00ff88"
+  },
+  // Add more projects...
+];
+```
+
+The app automatically adapts the theme (Dark/Light) based on the `textColor` property.
+
+### Customizing Colors & Fonts
+
+- **Colors:** Modify the `bgColor` and `accentColor` in each project object
+- **Fonts:** Update the Google Fonts link in `index.html`
+- **Animations:** Adjust timing in component files or `index.html` CSS
+
+## 🌐 Deployment
+
+This project can be deployed to any static hosting service:
+
+- **Vercel:** `vercel --prod`
+- **Netlify:** Drag and drop the `dist` folder
+- **GitHub Pages:** Use `gh-pages` package
+- **Cloudflare Pages:** Connect your repository
