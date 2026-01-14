@@ -179,14 +179,20 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, isActive }) => {
             {/* Inner Content Window */}
             <div className="relative w-full h-full group preserve-3d">
 
-              {/* Dynamic Image Layer */}
+              {/* Dynamic Image Layer - Crossfade Transition */}
               <div className="absolute inset-0 w-full h-full">
-                <img
-                  key={currentImageIndex} // Key forces a re-render/transition potential
-                  src={project.images[currentImageIndex]}
-                  alt={project.subtitle}
-                  className="w-full h-full object-cover animate-in fade-in duration-500"
-                />
+                {project.images.map((image, idx) => (
+                  <img
+                    key={idx}
+                    src={image}
+                    alt={project.subtitle}
+                    className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out"
+                    style={{
+                      opacity: idx === currentImageIndex ? 1 : 0,
+                      pointerEvents: idx === currentImageIndex ? 'auto' : 'none'
+                    }}
+                  />
+                ))}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80" />
               </div>
 
